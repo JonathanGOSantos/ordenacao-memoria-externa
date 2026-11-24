@@ -1,0 +1,1 @@
+Referência QuickSort mediana de 3: https://www.blogcyberini.com/2018/08/quicksort-mediana-de-tres.html
