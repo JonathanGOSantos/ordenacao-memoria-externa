@@ -17,12 +17,19 @@ public class QuickSort {
     }
 
     private void quicksort(int inicio, int fim) {
-        if (entidades == null || inicio >= fim) {
+        if (entidades == null) {
             return;
         }
-        int divisor = particionar(inicio, fim);
-        quicksort(inicio, divisor - 1);
-        quicksort(divisor + 1, fim);
+        while (inicio < fim) {
+            int divisor = particionar(inicio, fim);
+            if (divisor - inicio < fim - divisor) {
+                quicksort(inicio, divisor - 1);
+                inicio = divisor + 1;
+            } else {
+                quicksort(divisor + 1, fim);
+                fim = divisor - 1;
+            }
+        }
     }
 
     // Pivô: Mediana de 3

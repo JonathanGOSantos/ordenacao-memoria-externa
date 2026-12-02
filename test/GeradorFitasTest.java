@@ -131,5 +131,35 @@ class GeradorFitasTest {
 
         assertThrows(IllegalArgumentException.class, () -> GeradorFitas.gerar(entrada, dirFitas, 0));
         assertThrows(IllegalArgumentException.class, () -> GeradorFitas.gerar(entrada, dirFitas, -5));
+        assertThrows(IllegalArgumentException.class, () -> GeradorFitas.gerar(entrada, dirFitas, 2, 1));
+    }
+
+    @Test
+    void gerarFitasComLimiteDeFitasDistribuiCiclicamente(@TempDir Path tempDir) throws IOException {
+        Path entrada = tempDir.resolve("entrada.txt");
+        Path dirFitas = tempDir.resolve("fitas");
+
+        Files.writeString(entrada, """
+                http://a.com 1
+                http://b.com 5
+                http://c.com 2
+                http://d.com 6
+                http://e.com 3
+                """);
+
+        GeradorFitas gerador = GeradorFitas.gerar(entrada, dirFitas, 2, 2);
+
+        assertEquals(2, gerador.getQuantidadeFitasGeradas());
+        assertEquals(3, gerador.getQuantidadeRodadasGeradas());
+        assertEquals(5, gerador.getTotalEntidades());
+        assertEquals(
+                "http://b.com 5\nhttp://a.com 1\nhttp://e.com 3\n",
+                Files.readString(GeradorFitas.caminhoFita(dirFitas, 1))
+        );
+        assertEquals(
+                "http://d.com 6\nhttp://c.com 2\n",
+                Files.readString(GeradorFitas.caminhoFita(dirFitas, 2))
+        );
+        assertFalse(Files.exists(GeradorFitas.caminhoFita(dirFitas, 3)));
     }
 }

@@ -51,4 +51,12 @@ public class Metricas {
         this.movimentacoes += outra.getMovimentacoes();
         this.comparacoes += outra.getComparacoes();
     }
+
+    public static Metricas combinar(Metricas a, Metricas b) {
+        Metricas total = new Metricas();
+        total.comparacoes = a.comparacoes + b.comparacoes;
+        total.movimentacoes = a.movimentacoes + b.movimentacoes;
+        total.tempoTotalNs = a.tempoTotalNs + b.tempoTotalNs;
+        return total;
+    }
 }
